@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEE 2027 Master Planner • 14 Dec – 31 Dec 2026</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="JEE Planner" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.75; }
+    }
+    .badge-pulse { animation: pulseSoft 2.4s infinite; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Hero Header -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-extrabold text-lg shadow-md">
+              JEE
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  JEE 2027 Sprint & Revision Planner
+                </h1>
+                <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">
+                  14 Dec – 31 Dec 2026
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                ALLEN SCORE-I Sequence • Handbook Exact Nomenclature • Spaced Re-Revision
+              </p>
+            </div>
+          </div>
+
+          <!-- Theme & Actions on Mobile -->
+          <div class="flex items-center gap-2 lg:hidden">
+            <button id="themeToggleMobile" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" title="Toggle Dark Mode">
+              🌓
+            </button>
+          </div>
+        </div>
+
+        <!-- Upcoming Test Milestone Pills & Desktop Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-xs">
+            <span class="w-2 h-2 rounded-full bg-rose-500 badge-pulse"></span>
+            <span class="font-bold text-rose-700 dark:text-rose-300">PT-5:</span>
+            <span class="text-rose-600 dark:text-rose-200 font-medium">20 Dec (Sun)</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-xs">
+            <span class="w-2 h-2 rounded-full bg-amber-500 badge-pulse"></span>
+            <span class="font-bold text-amber-700 dark:text-amber-300">PT-6:</span>
+            <span class="text-amber-600 dark:text-amber-200 font-medium">29 Dec (Tue)</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-xs">
+            <span class="font-bold text-emerald-700 dark:text-emerald-300">Full Test-1:</span>
+            <span class="text-emerald-600 dark:text-emerald-200 font-medium">02 Jan 2027</span>
+          </div>
+
+          <button id="themeToggle" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold transition">
+            <span>🌓</span> Theme
+          </button>
+          <button id="exportBtn" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white text-xs font-semibold transition shadow-sm">
+            ↓ Export CSV
+          </button>
+          <button id="resetBtn" class="px-3 py-1.5 rounded-xl border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-semibold transition">
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+
+    <!-- Progress Overview Cards -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="statsGrid">
+      <!-- Dynamically populated subject & overall progress cards -->
+    </section>
+
+    <!-- Primary View Mode Switcher & Filter Toolbar -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
+      <!-- View Tabs -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
+        <div class="flex flex-wrap gap-2" id="viewTabs">
+          <button data-view="syllabus" class="view-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition">
+            📚 Master Syllabus (Main → Adv PDF Order)
+          </button>
+          <button data-view="daily" class="view-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            📅 Day-by-Day Planner (14–31 Dec)
+          </button>
+          <button data-view="revision" class="view-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            🔁 Spaced Re-Revision Hub (With Dates)
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-72">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search chapter, topic, or date..."
+            class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <span class="absolute left-3 top-2.5 text-slate-400 text-xs">🔍</span>
+        </div>
+      </div>
+
+      <!-- Subject & Priority Filters -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Subject Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" id="subjectFilters">
+          <button data-subj="ALL" class="subj-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition">
+            All Subjects
+          </button>
+          <button data-subj="P" class="subj-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60 hover:opacity-90 transition">
+            ⚡ Physics (P)
+          </button>
+          <button data-subj="M" class="subj-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60 hover:opacity-90 transition">
+            📐 Maths (M)
+          </button>
+          <button data-subj="PC" class="subj-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 hover:opacity-90 transition">
+            ⚗️ Physical Chem (PC)
+          </button>
+          <button data-subj="OC" class="subj-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 hover:opacity-90 transition">
+            🧬 Organic Chem (OC)
+          </button>
+          <button data-subj="IOC" class="subj-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 hover:opacity-90 transition">
+            🧪 Inorganic Chem (IOC)
+          </button>
+        </div>
+
+        <!-- Importance & Status Filters -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="priorityFilter" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">All Importance Levels</option>
+            <option value="HIGH_UPCOMING">🔥 High Importance (PT-5 & PT-6 Tests)</option>
+            <option value="PT5">🎯 PT-5 Only (20 Dec Test)</option>
+            <option value="PT6">⚡ PT-6 Only (29 Dec Test)</option>
+            <option value="FOUNDATION">📘 PT-1 to PT-4 & Full Test Core</option>
+          </select>
+
+          <select id="statusFilter" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">All Statuses</option>
+            <option value="PENDING">⏳ Pending 1st Study</option>
+            <option value="STUDIED">✅ 1st Study Done</option>
+            <option value="REV_PENDING">🔁 Pending Re-Revision</option>
+            <option value="MASTERED">🏆 Fully Revised (All Checked)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Main Workspace -->
+    <div id="workspaceContainer" class="space-y-8"></div>
+
+  </main>
+
+  <!-- Custom Confirmation / Notification Modal (No alert/confirm used) -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900 dark:text-white">Confirm Action</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-300">Are you sure?</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="modalCancel" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">
+          Cancel
+        </button>
+        <button id="modalConfirm" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-500">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-semibold shadow-lg transition-all"></div>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 px-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    JEE 2027 Preparation & Revision Planner • Excluded Chapters Omitted per Instructions (Logarithm, Determinant, Properties & Solution of Triangle, Units & Dimensions, Basic Maths in Physics, Kinematics) • Auto-saved locally.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. MASTER CURRICULUM DATASET (Strictly Ordered by ALLEN SCORE-I PDF)
+    // =========================================================================
+    // Rules enforced:
+    // - Exclusions omitted: Logarithm, Determinant, Properties & Solution of Triangle,
+    //   Units/Dimension/Measurements & Practical Physics, Basic Maths in Physics, Kinematics.
+    // - Physics up to Centre of Mass grouped into ONE unit: "Mechanics Core (NLM, Circular, WEP & COM)"
+    // - Maths Limit, Continuity, Differentiability, MOD, Monotonicity, Maxima-Minima, Tangent & Normal
+    //   grouped into TWO whole units.
+    // - Interrelated small chapters smartly grouped with exact handbook names preserved.
+    // - JEE Main chapters arranged FIRST in exact PDF order (PT-1 -> PT-6), followed by
+    //   JEE Advanced section in exact PDF order (PT-1 -> PT-6).
+    // - PT-5 (20 Dec) & PT-6 (29 Dec) tagged HIGH IMPORTANCE for upcoming tests.
+    // - Complete Study Date + Re-Revision 1 Date + Re-Revision 2 Date assigned across 14 Dec – 31 Dec 2026.
+
+    const CHAPTER_DATA = [
+      // =======================================================================
+      // SECTION 1: JEE MAIN SYLLABUS (IN EXACT PDF CHRONOLOGICAL ORDER)
+      // =======================================================================
+
+      // --- PDF BLOCK 1: PART TEST-1 ORDER ---
+      {
+        id: "jm-pt1-p1",
+        track: "MAIN",
+        pdfBlock: "PT-1 Sequence",
+        subject: "P",
+        title: "Modern Physics, Error & Semiconductors",
+        handbookChapters: "Modern Physics • Error & Measurement • Semiconductor & Digital Electronics",
+        importance: "FOUNDATION",
+        testTag: "PT-1 Core + Full Test",
+        studyDate: "2026-12-21",
+        rev1Date: "2026-12-26",
+        rev2Date: "2026-12-30",
+        notes: "High-scoring Main block: Dual nature, Nuclei, Logic gates & Vernier/Screw gauge."
+      },
+      {
+        id: "jm-pt1-p2",
+        track: "MAIN",
+        pdfBlock: "PT-1 Sequence",
+        subject: "P",
+        title: "Thermal Physics & KTG",
+        handbookChapters: "Thermal Physics • Kinetic Theory of Gases and Thermodynamics",
+        importance: "FOUNDATION",
+        testTag: "PT-1 Core + Full Test",
+        studyDate: "2026-12-21",
+        rev1Date: "2026-12-26",
+        rev2Date: "2026-12-30",
+        notes: "Calorimetry, Heat transfer, Degrees of freedom, Carnot engine & First Law."
+      },
+      {
+        id: "jm-pt1-pc1",
+        track: "MAIN",
+        pdfBlock: "PT-1 Sequence",
+        subject: "PC",
+        title: "Thermodynamics",
+        handbookChapters: "Thermodynamics",
+        importance: "FOUNDATION",
+        testTag: "PT-1 Core + Full Test",
+        studyDate: "2026-12-22",
+        rev1Date: "2026-12-27",
+        rev2Date: "2026-12-30",
+        notes: "Enthalpy, Hess's Law, Entropy, Gibbs Free Energy & Spontaneity."
+      },
+      {
+        id: "jm-pt1-ioc1",
+        track: "MAIN",
+        pdfBlock: "PT-1 Sequence",
+        subject: "IOC",
+        title: "Chemical Bonding and Molecular Structure",
+        handbookChapters: "Chemical Bonding and Molecular Structure",
+        importance: "FOUNDATION",
+        testTag: "PT-1 Core + Full Test",
+        studyDate: "2026-12-22",
+        rev1Date: "2026-12-27",
+        rev2Date: "2026-12-30",
+        notes: "VSEPR, Hybridization, MOT, Dipole moment & Back bonding."
+      },
+      {
+        id: "jm-pt1-ioc2",
+        track: "MAIN",
+        pdfBlock: "PT-1 Sequence",
+        subject: "IOC",
+        title: "p-Block Elements (Groups 13 to 18)",
+        handbookChapters: "The p-Block Elements (Group 13 and 14) • The p-Block Elements (Group 15 to 18)",
+        importance: "FOUNDATION",
+        testTag: "PT-1 Core + Full Test",
+        studyDate: "2026-12-23",
+        rev1Date: "2026-12-27",
+        rev2Date: "2026-12-31",
+        notes: "Inert pair effect, Oxoacids of P/S/Cl, Interhalogens & Noble gas compounds."
+      },
+      {
+        id: "jm-pt1-m1",
+        track: "MAIN",
+        pdfBlock: "PT-1 Sequence",
+        subject: "M",
+        title: "Complex Number",
+        handbookChapters: "Complex Number",
+        importance: "FOUNDATION",
+        testTag: "PT-1 Core + Full Test",
+        studyDate: "2026-12-21",
+        rev1Date: "2026-12-26",
+        rev2Date: "2026-12-30",
+        notes: "Euler form, Cube roots of unity, Rotation theorem & Locus geometry."
+      },
+      {
+        id: "jm-pt1-m2",
+        track: "MAIN",
+        pdfBlock: "PT-1 Sequence",
+        subject: "M",
+        title: "Matrices",
+        handbookChapters: "Matrices",
+        importance: "FOUNDATION",
+        testTag: "PT-1 Core + Full Test",
+        studyDate: "2026-12-22",
+        rev1Date: "2026-12-26",
+        rev2Date: "2026-12-30",
+        notes: "Adjoint properties, Inverse, Cayley-Hamilton theorem & System of linear equations."
+      },
+      {
+        id: "jm-pt1-m3",
+        track: "MAIN",
+        pdfBlock: "PT-1 Sequence",
+        subject: "M",
+        title: "Straight Line & Circle",
+        handbookChapters: "Straight line • Circle",
+        importance: "FOUNDATION",
+        testTag: "PT-1 Core + Full Test",
+        studyDate: "2026-12-23",
+        rev1Date: "2026-12-27",
+        rev2Date: "2026-12-31",
+        notes: "Centers of triangle, Family of lines, Tangents, Radical axis & Orthogonal circles."
+      },
+
+      // --- PDF BLOCK 2: PART TEST-2 ORDER ---
+      {
+        id: "jm-pt2-p1",
+        track: "MAIN",
+        pdfBlock: "PT-2 Sequence",
+        subject: "P",
+        title: "Electrostatics & Gravitation",
+        handbookChapters: "Electrostatics • Gravitation",
+        importance: "FOUNDATION",
+        testTag: "PT-2 Core + Full Test",
+        studyDate: "2026-12-23",
+        rev1Date: "2026-12-27",
+        rev2Date: "2026-12-31",
+        notes: "Gauss's law, Dipole, Conductors, Escape velocity & Kepler's laws."
+      },
+      {
+        id: "jm-pt2-p2",
+        track: "MAIN",
+        pdfBlock: "PT-2 Sequence",
+        subject: "P",
+        title: "Mechanics Core (NLM, Circular, WEP & COM)",
+        handbookChapters: "Laws of Motion & Friction • Circular Motion • Work, Energy & Power • Collisions & Centre of Mass",
+        importance: "FOUNDATION",
+        testTag: "PT-2 Core + Full Test",
+        studyDate: "2026-12-24",
+        rev1Date: "2026-12-28",
+        rev2Date: "2026-12-31",
+        notes: "Grouped Mechanics up to COM: Constraint motion, Friction, Work-Energy theorem & Oblique collision."
+      },
+      {
+        id: "jm-pt2-ioc1",
+        track: "MAIN",
+        pdfBlock: "PT-2 Sequence",
+        subject: "IOC",
+        title: "Coordination Compounds",
+        handbookChapters: "Coordination Compounds",
+        importance: "FOUNDATION",
+        testTag: "PT-2 Core + Full Test",
+        studyDate: "2026-12-24",
+        rev1Date: "2026-12-28",
+        rev2Date: "2026-12-31",
+        notes: "CFT, VBT, Structural & Stereoisomerism counting, Synergic bonding."
+      },
+      {
+        id: "jm-pt2-oc1",
+        track: "MAIN",
+        pdfBlock: "PT-2 Sequence",
+        subject: "OC",
+        title: "Biomolecules & Practical Organic Chemistry",
+        handbookChapters: "Biomolecules • Practical Organic Chemistry",
+        importance: "FOUNDATION",
+        testTag: "PT-2 Core + Full Test",
+        studyDate: "2026-12-24",
+        rev1Date: "2026-12-28",
+        rev2Date: "2026-12-31",
+        notes: "Carbohydrates, Amino acids, Lassaigne's test, Chromatography & Functional tests."
+      },
+      {
+        id: "jm-pt2-m1",
+        track: "MAIN",
+        pdfBlock: "PT-2 Sequence",
+        subject: "M",
+        title: "Conic Sections (Parabola, Ellipse & Hyperbola)",
+        handbookChapters: "Parabola • Ellipse • Hyperbola",
+        importance: "FOUNDATION",
+        testTag: "PT-2 Core + Full Test",
+        studyDate: "2026-12-25",
+        rev1Date: "2026-12-28",
+        rev2Date: "2026-12-31",
+        notes: "Parametric forms, Focal chord, Director circle & Asymptotes."
+      },
+      {
+        id: "jm-pt2-m2",
+        track: "MAIN",
+        pdfBlock: "PT-2 Sequence",
+        subject: "M",
+        title: "Trigonometry (Ratios, Identities & Equations)",
+        handbookChapters: "Trigonometric Ratios & Identities • Trigonometric Equation",
+        importance: "FOUNDATION",
+        testTag: "PT-2 Core + Full Test",
+        studyDate: "2026-12-25",
+        rev1Date: "2026-12-28",
+        rev2Date: "2026-12-31",
+        notes: "Compound/Multiple angles, Conditional identities & General solutions."
+      },
+      {
+        id: "jm-pt2-m3",
+        track: "MAIN",
+        pdfBlock: "PT-2 Sequence",
+        subject: "M",
+        title: "Quadratic Equation & Sequence and Series",
+        handbookChapters: "Quadratic Equation • Sequence and Series",
+        importance: "FOUNDATION",
+        testTag: "PT-2 Core + Full Test",
+        studyDate: "2026-12-25",
+        rev1Date: "2026-12-29",
+        rev2Date: "2026-12-31",
+        notes: "Location of roots, AP/GP/AGP, Vn method & AM-GM inequality."
+      },
+
+      // --- PDF BLOCK 3: PART TEST-3 ORDER ---
+      {
+        id: "jm-pt3-p1",
+        track: "MAIN",
+        pdfBlock: "PT-3 Sequence",
+        subject: "P",
+        title: "Magnetic Effect, EMI & Alternating Current",
+        handbookChapters: "Magnetic Effect of Current & Magnetism • Electromagnetic Induction • Alternating Current & EM Waves",
+        importance: "FOUNDATION",
+        testTag: "PT-3 Core + Full Test",
+        studyDate: "2026-12-26",
+        rev1Date: "2026-12-29",
+        rev2Date: "2026-12-31",
+        notes: "Biot-Savart, Ampere's law, Faraday's & Lenz's law, LCR resonance & Power factor."
+      },
+      {
+        id: "jm-pt3-p2",
+        track: "MAIN",
+        pdfBlock: "PT-3 Sequence",
+        subject: "P",
+        title: "Simple Harmonic Motion",
+        handbookChapters: "Simple Harmonic Motion",
+        importance: "FOUNDATION",
+        testTag: "PT-3 Core + Full Test",
+        studyDate: "2026-12-26",
+        rev1Date: "2026-12-29",
+        rev2Date: "2026-12-31",
+        notes: "Spring-block combinations, Angular SHM, Superposition & Phasor method."
+      },
+      {
+        id: "jm-pt3-pc1",
+        track: "MAIN",
+        pdfBlock: "PT-3 Sequence",
+        subject: "PC",
+        title: "Structure of Atom & Chemical Kinetics",
+        handbookChapters: "Structure of Atom • Chemical Kinetics",
+        importance: "FOUNDATION",
+        testTag: "PT-3 Core + Full Test",
+        studyDate: "2026-12-26",
+        rev1Date: "2026-12-29",
+        rev2Date: "2026-12-31",
+        notes: "Bohr model, Quantum numbers, Radial nodes, 1st order kinetics & Arrhenius eq."
+      },
+      {
+        id: "jm-pt3-ioc1",
+        track: "MAIN",
+        pdfBlock: "PT-3 Sequence",
+        subject: "IOC",
+        title: "Classification of Elements and Periodicity in Properties",
+        handbookChapters: "Classification of Elements and Periodicity in Properties",
+        importance: "HIGH",
+        testTag: "PT-5 (20 Dec) + PT-3",
+        studyDate: "2026-12-15",
+        rev1Date: "2026-12-19",
+        rev2Date: "2026-12-30",
+        notes: "🔥 Coming in PT-5 (20 Dec)! Atomic radii, IE, EA, Electronegativity & Oxide nature."
+      },
+      {
+        id: "jm-pt3-ioc2",
+        track: "MAIN",
+        pdfBlock: "PT-3 Sequence",
+        subject: "IOC",
+        title: "The d- and f- Block Elements",
+        handbookChapters: "The d- and f- Block Elements",
+        importance: "HIGH",
+        testTag: "PT-5 (20 Dec) + PT-3",
+        studyDate: "2026-12-16",
+        rev1Date: "2026-12-19",
+        rev2Date: "2026-12-30",
+        notes: "🔥 Coming in PT-5 (20 Dec)! Lanthanoid contraction, KMnO4, K2Cr2O7 & Magnetic moment."
+      },
+      {
+        id: "jm-pt3-oc1",
+        track: "MAIN",
+        pdfBlock: "PT-3 Sequence",
+        subject: "OC",
+        title: "Haloalkanes and Haloarenes",
+        handbookChapters: "Haloalkanes and Haloarenes",
+        importance: "HIGH",
+        testTag: "PT-5 (20 Dec) + PT-3",
+        studyDate: "2026-12-16",
+        rev1Date: "2026-12-19",
+        rev2Date: "2026-12-30",
+        notes: "🔥 Coming in PT-5 (20 Dec)! SN1, SN2, E1, E2, E1cb & Aryl halide reactivity."
+      },
+      {
+        id: "jm-pt3-oc2",
+        track: "MAIN",
+        pdfBlock: "PT-3 Sequence",
+        subject: "OC",
+        title: "Alcohols, Phenols and Ethers",
+        handbookChapters: "Alcohols, Phenols and Ethers",
+        importance: "HIGH",
+        testTag: "PT-5 (20 Dec) + PT-3",
+        studyDate: "2026-12-17",
+        rev1Date: "2026-12-19",
+        rev2Date: "2026-12-30",
+        notes: "🔥 Coming in PT-5 (20 Dec)! Oxidation/Reduction, Lucas test, Reimer-Tiemann, Kolbe & Williamson."
+      },
+      {
+        id: "jm-pt3-m1",
+        track: "MAIN",
+        pdfBlock: "PT-3 Sequence",
+        subject: "M",
+        title: "Limits, Continuity & Differentiability (LCD & MOD)",
+        handbookChapters: "Limit • Continuity • Differentiability • Methods of Differentiation",
+        importance: "HIGH",
+        testTag: "PT-5 (20 Dec) + PT-3",
+        studyDate: "2026-12-15",
+        rev1Date: "2026-12-19",
+        rev2Date: "2026-12-30",
+        notes: "🔥 Grouped Unit 1 for PT-5 (20 Dec)! Indeterminate forms, L'Hopital, Non-diff points & Chain/Implicit diff."
+      },
+      {
+        id: "jm-pt3-m2",
+        track: "MAIN",
+        pdfBlock: "PT-3 Sequence",
+        subject: "M",
+        title: "Applications of Derivatives (Monotonicity, Maxima-Minima & Tangent)",
+        handbookChapters: "Monotonicity • Maxima-Minima • Tangent & Normal",
+        importance: "HIGH",
+        testTag: "PT-5 (20 Dec) + PT-3",
+        studyDate: "2026-12-17",
+        rev1Date: "2026-12-19",
+        rev2Date: "2026-12-30",
+        notes: "🔥 Grouped Unit 2 for PT-5 (20 Dec)! Rolle's/LMVT, Increasing/Decreasing, Global/Local extrema & Tangents."
+      },
+
+      // --- PDF BLOCK 4: PART TEST-4 ORDER ---
+      {
+        id: "jm-pt4-p1",
+        track: "MAIN",
+        pdfBlock: "PT-4 Sequence",
+        subject: "P",
+        title: "Rotational Motion",
+        handbookChapters: "Rotational Motion",
+        importance: "FOUNDATION",
+        testTag: "PT-4 Core + Full Test",
+        studyDate: "2026-12-27",
+        rev1Date: "2026-12-29",
+        rev2Date: "2026-12-31",
+        notes: "Moment of Inertia, Torque, Rolling motion on incline & Angular momentum conservation."
+      },
+      {
+        id: "jm-pt4-p2",
+        track: "MAIN",
+        pdfBlock: "PT-4 Sequence",
+        subject: "P",
+        title: "Ray Optics & Optical Instruments",
+        handbookChapters: "Ray optics & Optical Instruments",
+        importance: "FOUNDATION",
+        testTag: "PT-4 Core + Full Test",
+        studyDate: "2026-12-27",
+        rev1Date: "2026-12-30",
+        rev2Date: "2026-12-31",
+        notes: "Mirrors, TIR, Prism, Lens maker's formula, Microscope & Telescope."
+      },
+      {
+        id: "jm-pt4-oc1",
+        track: "MAIN",
+        pdfBlock: "PT-4 Sequence",
+        subject: "OC",
+        title: "Aldehydes, Ketones and Carboxylic acids",
+        handbookChapters: "Aldehydes, Ketones and Carboxylic acids",
+        importance: "FOUNDATION",
+        testTag: "PT-4 Core + Full Test",
+        studyDate: "2026-12-27",
+        rev1Date: "2026-12-30",
+        rev2Date: "2026-12-31",
+        notes: "Aldol, Cannizzaro, Haloform, Tollens/Fehling & Carboxylic acid derivatives."
+      },
+      {
+        id: "jm-pt4-oc2",
+        track: "MAIN",
+        pdfBlock: "PT-4 Sequence",
+        subject: "OC",
+        title: "Amines",
+        handbookChapters: "Amines",
+        importance: "FOUNDATION",
+        testTag: "PT-4 Core + Full Test",
+        studyDate: "2026-12-28",
+        rev1Date: "2026-12-30",
+        rev2Date: "2026-12-31",
+        notes: "Basicity order, Gabriel phthalimide, Hoffmann bromamide, Carbylamine & Diazonium salts."
+      },
+      {
+        id: "jm-pt4-pc1",
+        track: "MAIN",
+        pdfBlock: "PT-4 Sequence",
+        subject: "PC",
+        title: "Solutions",
+        handbookChapters: "Solutions",
+        importance: "FOUNDATION",
+        testTag: "PT-4 Core + Full Test",
+        studyDate: "2026-12-28",
+        rev1Date: "2026-12-30",
+        rev2Date: "2026-12-31",
+        notes: "Raoult's law, Azeotropes, Colligative properties & Van't Hoff factor."
+      },
+      {
+        id: "jm-pt4-pc2",
+        track: "MAIN",
+        pdfBlock: "PT-4 Sequence",
+        subject: "PC",
+        title: "Chemical & Ionic Equilibrium",
+        handbookChapters: "Chemical Equilibrium • Ionic Equilibrium",
+        importance: "FOUNDATION",
+        testTag: "PT-4 Core + Full Test",
+        studyDate: "2026-12-28",
+        rev1Date: "2026-12-30",
+        rev2Date: "2026-12-31",
+        notes: "Kp/Kc, Le Chatelier, pH of mixtures, Buffer solutions, Salt hydrolysis & Ksp."
+      },
+      {
+        id: "jm-pt4-m1",
+        track: "MAIN",
+        pdfBlock: "PT-4 Sequence",
+        subject: "M",
+        title: "Binomial Theorem, Permutation & Combination and Probability",
+        handbookChapters: "Binomial Theorem • Permutation & Combination • Probability",
+        importance: "FOUNDATION",
+        testTag: "PT-4 Core + Full Test",
+        studyDate: "2026-12-28",
+        rev1Date: "2026-12-30",
+        rev2Date: "2026-12-31",
+        notes: "General/Middle term, Multinomial, Distribution, Bayes' theorem & Random variables."
+      },
+      {
+        id: "jm-pt4-m2",
+        track: "MAIN",
+        pdfBlock: "PT-4 Sequence",
+        subject: "M",
+        title: "Sets, Relation, Statistics & Mathematical Reasoning",
+        handbookChapters: "Sets • Relation • Statistics • Mathematical Reasoning",
+        importance: "FOUNDATION",
+        testTag: "PT-4 Core + Full Test",
+        studyDate: "2026-12-28",
+        rev1Date: "2026-12-30",
+        rev2Date: "2026-12-31",
+        notes: "Equivalence relations, Mean/Variance/SD & Truth tables."
+      },
+
+      // --- PDF BLOCK 5: PART TEST-5 ORDER (UPCOMING TEST: 20 DEC 2026 - HIGH IMPORTANCE!) ---
+      {
+        id: "jm-pt5-p1",
+        track: "MAIN",
+        pdfBlock: "PT-5 Sequence (20 Dec Test)",
+        subject: "P",
+        title: "Current Electricity & Capacitance",
+        handbookChapters: "Current Electricity • Capacitance",
+        importance: "HIGH",
+        testTag: "🔥 HIGH PRIORITY • PT-5 (20 Dec)",
+        studyDate: "2026-12-14",
+        rev1Date: "2026-12-18",
+        rev2Date: "2026-12-29",
+        notes: "🔥 Immediate PT-5 Target! Kirchhoff's laws, Bridges, RC circuits, Dielectrics & Symmetry."
+      },
+      {
+        id: "jm-pt5-p2",
+        track: "MAIN",
+        pdfBlock: "PT-5 Sequence (20 Dec Test)",
+        subject: "P",
+        title: "Properties of Matter & Fluid Mechanics",
+        handbookChapters: "Properties of Matter & Fluid Mechanics",
+        importance: "HIGH",
+        testTag: "🔥 HIGH PRIORITY • PT-5 (20 Dec)",
+        studyDate: "2026-12-15",
+        rev1Date: "2026-12-18",
+        rev2Date: "2026-12-29",
+        notes: "🔥 Immediate PT-5 Target! Elasticity, Buoyancy, Bernoulli's theorem, Viscosity & Surface tension."
+      },
+      {
+        id: "jm-pt5-pc1",
+        track: "MAIN",
+        pdfBlock: "PT-5 Sequence (20 Dec Test)",
+        subject: "PC",
+        title: "Redox & Electrochemistry",
+        handbookChapters: "Redox Reaction • Electrochemistry",
+        importance: "HIGH",
+        testTag: "🔥 HIGH PRIORITY • PT-5 (20 Dec)",
+        studyDate: "2026-12-14",
+        rev1Date: "2026-12-18",
+        rev2Date: "2026-12-29",
+        notes: "🔥 Immediate PT-5 Target! n-factor, Titrations, Nernst eq, Conductance & Electrolysis."
+      },
+      {
+        id: "jm-pt5-pc2",
+        track: "MAIN",
+        pdfBlock: "PT-5 Sequence (20 Dec Test)",
+        subject: "PC",
+        title: "Some Basic Concepts of Chemistry",
+        handbookChapters: "Some Basic Concepts of Chemistry",
+        importance: "HIGH",
+        testTag: "🔥 HIGH PRIORITY • PT-5 (20 Dec)",
+        studyDate: "2026-12-15",
+        rev1Date: "2026-12-18",
+        rev2Date: "2026-12-29",
+        notes: "🔥 Immediate PT-5 Target! Mole concept, Limiting reagent, Concentration terms & Eudiometry."
+      },
+      {
+        id: "jm-pt5-m1",
+        track: "MAIN",
+        pdfBlock: "PT-5 Sequence (20 Dec Test)",
+        subject: "M",
+        title: "Vectors & 3D-Coordinate Geometry",
+        handbookChapters: "Vector • 3D-Coordinate Geometry",
+        importance: "HIGH",
+        testTag: "🔥 HIGH PRIORITY • PT-5 (20 Dec)",
+        studyDate: "2026-12-14",
+        rev1Date: "2026-12-18",
+        rev2Date: "2026-12-29",
+        notes: "🔥 Immediate PT-5 Target! Scalar/Vector triple product, Shortest distance & Planes/Lines."
+      },
+      {
+        id: "jm-pt5-m2",
+        track: "MAIN",
+        pdfBlock: "PT-5 Sequence (20 Dec Test)",
+        subject: "M",
+        title: "Functions & Inverse Trigonometric Function",
+        handbookChapters: "Function • Inverse Trigonometric Function",
+        importance: "HIGH",
+        testTag: "🔥 HIGH PRIORITY • PT-5 (20 Dec)",
+        studyDate: "2026-12-16",
+        rev1Date: "2026-12-19",
+        rev2Date: "2026-12-29",
+        notes: "🔥 Immediate PT-5 Target! Domain/Range, Periodicity, Bijectivity, Principal values & ITF identities."
+      },
+
+      // --- PDF BLOCK 6: PART TEST-6 ORDER (UPCOMING TEST: 29 DEC 2026 - HIGH IMPORTANCE!) ---
+      {
+        id: "jm-pt6-p1",
+        track: "MAIN",
+        pdfBlock: "PT-6 Sequence (29 Dec Test)",
+        subject: "P",
+        title: "Wave Motion & Doppler's Effect",
+        handbookChapters: "Wave motion & Doppler's effect",
+        importance: "HIGH",
+        testTag: "⚡ HIGH PRIORITY • PT-6 (29 Dec)",
+        studyDate: "2026-12-21",
+        rev1Date: "2026-12-27",
+        rev2Date: "2026-12-31",
+        notes: "⚡ Upcoming PT-6 Target! Wave on string, Sound waves, Organ pipes, Beats & Doppler shift."
+      },
+      {
+        id: "jm-pt6-p2",
+        track: "MAIN",
+        pdfBlock: "PT-6 Sequence (29 Dec Test)",
+        subject: "P",
+        title: "Wave Nature of Light & Wave Optics",
+        handbookChapters: "Wave Nature of light & Wave Optics",
+        importance: "HIGH",
+        testTag: "⚡ HIGH PRIORITY • PT-6 (29 Dec)",
+        studyDate: "2026-12-22",
+        rev1Date: "2026-12-27",
+        rev2Date: "2026-12-31",
+        notes: "⚡ Upcoming PT-6 Target! YDSE, Thin film interference, Diffraction, Polarization & EM Waves."
+      },
+      {
+        id: "jm-pt6-oc1",
+        track: "MAIN",
+        pdfBlock: "PT-6 Sequence (29 Dec Test)",
+        subject: "OC",
+        title: "Nomenclature, GOC & Isomerism",
+        handbookChapters: "Nomenclature of Organic Compounds • General Organic Chemistry (GOC) • Isomerism",
+        importance: "HIGH",
+        testTag: "⚡ HIGH PRIORITY • PT-6 (29 Dec)",
+        studyDate: "2026-12-21",
+        rev1Date: "2026-12-26",
+        rev2Date: "2026-12-31",
+        notes: "⚡ Upcoming PT-6 Target! IUPAC, Resonance/Hyperconjugation, Acid-Base, Optical & Geometrical isomerism."
+      },
+      {
+        id: "jm-pt6-oc2",
+        track: "MAIN",
+        pdfBlock: "PT-6 Sequence (29 Dec Test)",
+        subject: "OC",
+        title: "Hydrocarbons",
+        handbookChapters: "Hydrocarbons",
+        importance: "HIGH",
+        testTag: "⚡ HIGH PRIORITY • PT-6 (29 Dec)",
+        studyDate: "2026-12-23",
+        rev1Date: "2026-12-27",
+        rev2Date: "2026-12-31",
+        notes: "⚡ Upcoming PT-6 Target! Alkanes, Alkenes (Ozonolysis, Markovnikov), Alkynes & Aromatic EAS."
+      },
+      {
+        id: "jm-pt6-m1",
+        track: "MAIN",
+        pdfBlock: "PT-6 Sequence (29 Dec Test)",
+        subject: "M",
+        title: "Integral Calculus (Indefinite, Definite & Area)",
+        handbookChapters: "Indefinite Integration • Definite Integration • Area Under The Curve",
+        importance: "HIGH",
+        testTag: "⚡ HIGH PRIORITY • PT-6 (29 Dec)",
+        studyDate: "2026-12-22",
+        rev1Date: "2026-12-27",
+        rev2Date: "2026-12-31",
+        notes: "⚡ Upcoming PT-6 Target! King's property, Walli's formula, Leibnitz rule & Bounded area curves."
+      },
+      {
+        id: "jm-pt6-m2",
+        track: "MAIN",
+        pdfBlock: "PT-6 Sequence (29 Dec Test)",
+        subject: "M",
+        title: "Differential Equation",
+        handbookChapters: "Differential Equation",
+        importance: "HIGH",
+        testTag: "⚡ HIGH PRIORITY • PT-6 (29 Dec)",
+        studyDate: "2026-12-24",
+        rev1Date: "2026-12-28",
+        rev2Date: "2026-12-31",
+        notes: "⚡ Upcoming PT-6 Target! Variable separable, Homogeneous, Linear DE (IF) & Orthogonal trajectories."
+      },
+
+      // =======================================================================
+      // SECTION 2: JEE ADVANCED EXCLUSIVE / ADDITIONAL TOPICS (PDF ORDER)
+      // =======================================================================
+      {
+        id: "ja-pt1-pc1",
+        track: "ADV",
+        pdfBlock: "PT-1 Adv Sequence",
+        subject: "PC",
+        title: "States of Matter",
+        handbookChapters: "States of Matter (Ideal Gas & Real Gas)",
+        importance: "FOUNDATION",
+        testTag: "JEE Adv Exclusive • PT-1",
+        studyDate: "2026-12-23",
+        rev1Date: "2026-12-28",
+        rev2Date: "2026-12-31",
+        notes: "Van der Waals equation, Compressibility factor (Z), Boyle's temp & Critical constants."
+      },
+      {
+        id: "ja-pt2-ioc1",
+        track: "ADV",
+        pdfBlock: "PT-2 Adv Sequence",
+        subject: "IOC",
+        title: "General Principles and Processes of Isolation of Elements",
+        handbookChapters: "General Principles and Processes of Isolation of Elements (Metallurgy)",
+        importance: "FOUNDATION",
+        testTag: "JEE Adv Exclusive • PT-2",
+        studyDate: "2026-12-24",
+        rev1Date: "2026-12-28",
+        rev2Date: "2026-12-31",
+        notes: "Ellingham diagram, Froth flotation, Cyanide process, Hall-Heroult & Zone refining."
+      },
+      {
+        id: "ja-pt2-oc1",
+        track: "ADV",
+        pdfBlock: "PT-2 Adv Sequence",
+        subject: "OC",
+        title: "Polymers",
+        handbookChapters: "Polymers",
+        importance: "FOUNDATION",
+        testTag: "JEE Adv Exclusive • PT-2",
+        studyDate: "2026-12-25",
+        rev1Date: "2026-12-29",
+        rev2Date: "2026-12-31",
+        notes: "Addition vs Condensation polymers, Nylon-6,6, Bakelite, Buna-S/N & Biodegradable polymers."
+      },
+      {
+        id: "ja-pt3-ioc1",
+        track: "ADV",
+        pdfBlock: "PT-3 Adv Sequence",
+        subject: "IOC",
+        title: "The s-Block Elements",
+        handbookChapters: "The s-Block Elements",
+        importance: "HIGH",
+        testTag: "🔥 HIGH PRIORITY • PT-5 Adv (20 Dec)",
+        studyDate: "2026-12-17",
+        rev1Date: "2026-12-19",
+        rev2Date: "2026-12-30",
+        notes: "🔥 Appears in PT-5 Adv (20 Dec) & PT-3 Adv! Liquid NH3 solutions, Solvay process, Plaster of Paris & Cement."
+      },
+      {
+        id: "ja-pt4-pc1",
+        track: "ADV",
+        pdfBlock: "PT-4 Adv Sequence",
+        subject: "PC",
+        title: "Solid State",
+        handbookChapters: "Solid State",
+        importance: "FOUNDATION",
+        testTag: "JEE Adv Exclusive • PT-4",
+        studyDate: "2026-12-26",
+        rev1Date: "2026-12-29",
+        rev2Date: "2026-12-31",
+        notes: "Bravais lattices, Packing efficiency, Void radius ratios, Ionic structures & Schottky/Frenkel defects."
+      },
+      {
+        id: "ja-pt4-ioc1",
+        track: "ADV",
+        pdfBlock: "PT-4 Adv Sequence",
+        subject: "IOC",
+        title: "Salt Analysis",
+        handbookChapters: "Salt Analysis",
+        importance: "FOUNDATION",
+        testTag: "JEE Adv Core • PT-4",
+        studyDate: "2026-12-27",
+        rev1Date: "2026-12-30",
+        rev2Date: "2026-12-31",
+        notes: "Cation groups (I–VI), Anion dry/wet tests, Brown ring, Chromyl chloride & Flame tests."
+      },
+      {
+        id: "ja-pt4-ioc2",
+        track: "ADV",
+        pdfBlock: "PT-4 Adv Sequence",
+        subject: "IOC",
+        title: "Hydrogen",
+        handbookChapters: "Hydrogen",
+        importance: "FOUNDATION",
+        testTag: "JEE Adv Exclusive • PT-4",
+        studyDate: "2026-12-27",
+        rev1Date: "2026-12-30",
+        rev2Date: "2026-12-31",
+        notes: "Hydrides, Hardness of water, H2O2 volume strength & Heavy water (D2O)."
+      },
+      {
+        id: "ja-pt5-pc1",
+        track: "ADV",
+        pdfBlock: "PT-5 Adv Sequence (20 Dec)",
+        subject: "PC",
+        title: "Surface Chemistry",
+        handbookChapters: "Surface Chemistry",
+        importance: "HIGH",
+        testTag: "🔥 HIGH PRIORITY • PT-5 Adv (20 Dec)",
+        studyDate: "2026-12-18",
+        rev1Date: "2026-12-19",
+        rev2Date: "2026-12-30",
+        notes: "🔥 Appears in PT-5 Adv (20 Dec)! Freundlich isotherm, Hardy-Schulze rule, Colloids & Micelles."
+      },
+      {
+        id: "ja-pt6-oc1",
+        track: "ADV",
+        pdfBlock: "PT-6 Adv Sequence (29 Dec)",
+        subject: "OC",
+        title: "Chemistry in Everyday Life",
+        handbookChapters: "Chemistry in Everyday Life",
+        importance: "HIGH",
+        testTag: "⚡ HIGH PRIORITY • PT-6 Adv (29 Dec)",
+        studyDate: "2026-12-25",
+        rev1Date: "2026-12-28",
+        rev2Date: "2026-12-31",
+        notes: "⚡ Appears in PT-6 Adv (29 Dec)! Analgesics, Antibiotics, Antiseptics, Artificial sweeteners & Soaps."
+      }
+    ];
+
+    // =========================================================================
+    // 2. DATE HELPERS (14 DEC 2026 TO 31 DEC 2026)
+    // =========================================================================
+    const PLANNER_DATES = [
+      { date: "2026-12-14", label: "14 Dec", day: "Mon", milestone: "PT-5 Prep Starts" },
+      { date: "2026-12-15", label: "15 Dec", day: "Tue", milestone: "PT-5 Sprint" },
+      { date: "2026-12-16", label: "16 Dec", day: "Wed", milestone: "PT-5 Sprint" },
+      { date: "2026-12-17", label: "17 Dec", day: "Thu", milestone: "PT-5 Sprint" },
+      { date: "2026-12-18", label: "18 Dec", day: "Fri", milestone: "PT-5 Rev-1" },
+      { date: "2026-12-19", label: "19 Dec", day: "Sat", milestone: "PT-5 Final Polish" },
+      { date: "2026-12-20", label: "20 Dec", day: "Sun", milestone: "🎯 PT-5 EXAM DAY" },
+      { date: "2026-12-21", label: "21 Dec", day: "Mon", milestone: "PT-6 + PT-1 Block" },
+      { date: "2026-12-22", label: "22 Dec", day: "Tue", milestone: "PT-6 + PT-1 Block" },
+      { date: "2026-12-23", label: "23 Dec", day: "Wed", milestone: "PT-6 + PT-2 Block" },
+      { date: "2026-12-24", label: "24 Dec", day: "Thu", milestone: "PT-6 + PT-2 Block" },
+      { date: "2026-12-25", label: "25 Dec", day: "Fri", milestone: "PT-2 + Adv Block" },
+      { date: "2026-12-26", label: "26 Dec", day: "Sat", milestone: "PT-3 + Rev-1" },
+      { date: "2026-12-27", label: "27 Dec", day: "Sun", milestone: "PT-4 + PT-6 Rev-1" },
+      { date: "2026-12-28", label: "28 Dec", day: "Mon", milestone: "PT-4 + PT-6 Polish" },
+      { date: "2026-12-29", label: "29 Dec", day: "Tue", milestone: "⚡ PT-6 EXAM DAY" },
+      { date: "2026-12-30", label: "30 Dec", day: "Wed", milestone: "🔁 Full Re-Revision 2" },
+      { date: "2026-12-31", label: "31 Dec", day: "Thu", milestone: "🏆 Grand Full-Test Ready" }
+    ];
+
+    const SUBJECT_META = {
+      P: { name: "Physics", short: "P", badge: "bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 border-blue-200 dark:border-blue-800", bar: "bg-blue-600" },
+      M: { name: "Mathematics", short: "M", badge: "bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-200 border-purple-200 dark:border-purple-800", bar: "bg-purple-600" },
+      PC: { name: "Physical Chem", short: "PC", badge: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800", bar: "bg-emerald-600" },
+      OC: { name: "Organic Chem", short: "OC", badge: "bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 border-amber-200 dark:border-amber-800", bar: "bg-amber-500" },
+      IOC: { name: "Inorganic Chem", short: "IOC", badge: "bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200 border-rose-200 dark:border-rose-800", bar: "bg-rose-600" }
+    };
+
+    function formatShortDate(iso) {
+      if (!iso) return "Unscheduled";
+      const d = PLANNER_DATES.find(item => item.date === iso);
+      if (d) return `${d.label} (${d.day})`;
+      const parts = iso.split("-");
+      return `${parts[2]} Dec`;
+    }
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "jee_2027_planner_v2";
+
+    let appState = {
+      view: "syllabus", // 'syllabus' | 'daily' | 'revision'
+      subjectFilter: "ALL",
+      priorityFilter: "ALL",
+      statusFilter: "ALL",
+      searchQuery: "",
+      selectedDay: "2026-12-14",
+      darkMode: false,
+      progress: {} // { [id]: { studied: bool, rev1: bool, rev2: bool, studyDate, rev1Date, rev2Date, confidence: 'Low'|'Med'|'High', userNote: '' } }
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.error("Failed to load planner state:", e);
+      }
+
+      // Ensure every chapter has initialized progress fields
+      CHAPTER_DATA.forEach(ch => {
+        if (!appState.progress[ch.id]) {
+          appState.progress[ch.id] = {
+            studied: false,
+            rev1: false,
+            rev2: false,
+            studyDate: ch.studyDate,
+            rev1Date: ch.rev1Date,
+            rev2Date: ch.rev2Date,
+            confidence: "Med",
+            userNote: ""
+          };
+        }
+      });
+
+      if (appState.darkMode) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error("Failed to save planner state:", e);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 2400);
+    }
+
+    // =========================================================================
+    // 4. FILTERING & COMPUTATIONS
+    // =========================================================================
+    function getMergedChapters() {
+      return CHAPTER_DATA.map(ch => ({
+        ...ch,
+        state: appState.progress[ch.id]
+      }));
+    }
+
+    function filterChapters(list) {
+      return list.filter(ch => {
+        if (appState.subjectFilter !== "ALL" && ch.subject !== appState.subjectFilter) return false;
+
+        if (appState.priorityFilter === "HIGH_UPCOMING" && ch.importance !== "HIGH") return false;
+        if (appState.priorityFilter === "PT5" && !ch.testTag.includes("PT-5")) return false;
+        if (appState.priorityFilter === "PT6" && !ch.testTag.includes("PT-6")) return false;
+        if (appState.priorityFilter === "FOUNDATION" && ch.importance === "HIGH") return false;
+
+        const st = ch.state;
+        if (appState.statusFilter === "PENDING" && st.studied) return false;
+        if (appState.statusFilter === "STUDIED" && !st.studied) return false;
+        if (appState.statusFilter === "REV_PENDING" && (st.rev1 && st.rev2)) return false;
+        if (appState.statusFilter === "MASTERED" && !(st.studied && st.rev1 && st.rev2)) return false;
+
+        if (appState.searchQuery.trim() !== "") {
+          const q = appState.searchQuery.toLowerCase();
+          const hay = `${ch.title} ${ch.handbookChapters} ${ch.testTag} ${ch.pdfBlock} ${ch.notes} ${st.userNote}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // 5. RENDERING COMPONENTS
+    // =========================================================================
+    function renderStats() {
+      const all = getMergedChapters();
+      const total = all.length;
+      const studiedCount = all.filter(c => c.state.studied).length;
+      const revDoneCount = all.filter(c => c.state.rev1 || c.state.rev2).length;
+      const overallPct = Math.round((studiedCount / total) * 100);
+
+      const cards = [
+        {
+          label: "Overall Syllabus",
+          sub: `${studiedCount}/${total} Units • ${revDoneCount} Revised`,
+          pct: overallPct,
+          color: "bg-indigo-600",
+          badge: "ALL"
+        },
+        ...["P", "M", "PC", "OC", "IOC"].map(subj => {
+          const items = all.filter(c => c.subject === subj);
+          const done = items.filter(c => c.state.studied).length;
+          const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+          return {
+            label: SUBJECT_META[subj].name,
+            sub: `${done}/${items.length} Units Done`,
+            pct,
+            color: SUBJECT_META[subj].bar,
+            badge: subj
+          };
+        })
+      ];
+
+      const grid = document.getElementById("statsGrid");
+      grid.innerHTML = cards.map(c => `
+        <div onclick="setSubjectFilter('${c.badge}')" class="cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-500 transition">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">${c.label}</span>
+            <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">${c.pct}%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-1.5">
+            <div class="h-full ${c.color} transition-all duration-300" style="width: ${c.pct}%"></div>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">${c.sub}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderDateOptions(selectedVal) {
+      return PLANNER_DATES.map(d => `
+        <option value="${d.date}" ${d.date === selectedVal ? "selected" : ""}>${d.label} (${d.day})</option>
+      `).join("");
+    }
+
+    function renderChapterCard(ch, indexNumber) {
+      const sMeta = SUBJECT_META[ch.subject];
+      const st = ch.state;
+      const isHigh = ch.importance === "HIGH";
+      const isFullyDone = st.studied && st.rev1 && st.rev2;
+
+      return `
+        <div class="group rounded-2xl border ${isHigh ? 'border-amber-300/90 dark:border-amber-700/70 bg-gradient-to-r from-amber-50/40 via-white to-white dark:from-amber-950/20 dark:via-slate-900 dark:to-slate-900' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'} p-4 shadow-sm hover:shadow-md transition-all">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+            <!-- Left Info -->
+            <div class="space-y-1.5 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold text-slate-400 dark:text-slate-500">#${indexNumber}</span>
+                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold border ${sMeta.badge}">
+                  ${sMeta.name} (${sMeta.short})
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  ${ch.pdfBlock}
+                </span>
+                ${isHigh ? `
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                    ${ch.testTag}
+                  </span>
+                ` : `
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                    ${ch.testTag}
+                  </span>
+                `}
+                ${isFullyDone ? `
+                  <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                    🏆 Mastered
+                  </span>
+                ` : ""}
+              </div>
+
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white ${st.studied ? 'line-through decoration-emerald-500/60' : ''}">
+                ${ch.title}
+              </h3>
+
+              <p class="text-xs font-medium text-slate-600 dark:text-slate-300">
+                <span class="text-slate-400 dark:text-slate-500">Handbook Chapters:</span> ${ch.handbookChapters}
+              </p>
+
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                ${ch.notes}
+              </p>
+            </div>
+
+            <!-- Right Interactive Controls (Checkboxes + Dates) -->
+            <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-100 dark:border-slate-800">
+              <!-- Study Checkbox & Date -->
+              <div class="flex items-center justify-between gap-3">
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" ${st.studied ? "checked" : ""} onchange="toggleCheck('${ch.id}', 'studied')" class="w-4 h-4 rounded accent-indigo-600 cursor-pointer" />
+                  <span class="text-xs font-bold ${st.studied ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-200'}">1st Study</span>
+                </label>
+                <select onchange="updateDate('${ch.id}', 'studyDate', this.value)" class="text-[11px] font-semibold px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                  ${renderDateOptions(st.studyDate)}
+                </select>
+              </div>
+
+              <!-- Re-Revision 1 Checkbox & Date -->
+              <div class="flex items-center justify-between gap-3">
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" ${st.rev1 ? "checked" : ""} onchange="toggleCheck('${ch.id}', 'rev1')" class="w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+                  <span class="text-xs font-semibold ${st.rev1 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-600 dark:text-slate-300'}">Re-Rev 1</span>
+                </label>
+                <select onchange="updateDate('${ch.id}', 'rev1Date', this.value)" class="text-[11px] font-semibold px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                  ${renderDateOptions(st.rev1Date)}
+                </select>
+              </div>
+
+              <!-- Re-Revision 2 Checkbox & Date -->
+              <div class="flex items-center justify-between gap-3">
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" ${st.rev2 ? "checked" : ""} onchange="toggleCheck('${ch.id}', 'rev2')" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
+                  <span class="text-xs font-semibold ${st.rev2 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-300'}">Re-Rev 2</span>
+                </label>
+                <select onchange="updateDate('${ch.id}', 'rev2Date', this.value)" class="text-[11px] font-semibold px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                  ${renderDateOptions(st.rev2Date)}
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // VIEW 1: MASTER SYLLABUS (JEE MAIN FIRST -> JEE ADVANCED SECOND, IN EXACT PDF ORDER)
+    function renderSyllabusView(filtered) {
+      const mainChapters = filtered.filter(c => c.track === "MAIN");
+      const advChapters = filtered.filter(c => c.track === "ADV");
+
+      let html = "";
+
+      // Section 1: JEE MAIN
+      html += `
+        <section class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-gradient-to-r from-indigo-600 to-blue-600 text-white p-4 rounded-2xl shadow-md">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Section 01 • Primary Priority</span>
+              <h2 class="text-lg sm:text-xl font-extrabold">JEE Main Syllabus (Exact ALLEN SCORE-I PDF Sequence)</h2>
+            </div>
+            <div class="px-3 py-1 rounded-xl bg-white/15 text-xs font-bold backdrop-blur-sm self-start sm:self-center">
+              ${mainChapters.filter(c => c.state.studied).length} / ${mainChapters.length} Completed
+            </div>
+          </div>
+          ${mainChapters.length === 0 ? `
+            <div class="p-8 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-sm text-slate-500">
+              No JEE Main chapters match your current filters.
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${mainChapters.map((ch, idx) => renderChapterCard(ch, idx + 1)).join("")}
+            </div>
+          `}
+        </section>
+      `;
+
+      // Section 2: JEE ADVANCED
+      html += `
+        <section class="space-y-4 pt-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-gradient-to-r from-slate-800 to-violet-900 text-white p-4 rounded-2xl shadow-md">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-violet-200">Section 02 • Exclusive & Additional Chapters</span>
+              <h2 class="text-lg sm:text-xl font-extrabold">JEE Advanced Section (Exact PDF Sequence)</h2>
+            </div>
+            <div class="px-3 py-1 rounded-xl bg-white/15 text-xs font-bold backdrop-blur-sm self-start sm:self-center">
+              ${advChapters.filter(c => c.state.studied).length} / ${advChapters.length} Completed
+            </div>
+          </div>
+          ${advChapters.length === 0 ? `
+            <div class="p-8 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-sm text-slate-500">
+              No JEE Advanced chapters match your current filters.
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${advChapters.map((ch, idx) => renderChapterCard(ch, idx + 1)).join("")}
+            </div>
+          `}
+        </section>
+      `;
+
+      return html;
+    }
+
+    // VIEW 2: DAY-BY-DAY PLANNER (14 DEC – 31 DEC 2026)
+    function renderDailyView(filtered) {
+      const dateStrip = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">📅 Select Date (14 Dec – 31 Dec 2026)</h2>
+            <span class="text-xs text-slate-500">Shows 1st Study + Scheduled Re-Revisions for each date</span>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-9 gap-2">
+            ${PLANNER_DATES.map(d => {
+              const isSelected = appState.selectedDay === d.date;
+              const isExam = d.date === "2026-12-20" || d.date === "2026-12-29";
+              const dayTasksCount = filtered.filter(c =>
+                c.state.studyDate === d.date || c.state.rev1Date === d.date || c.state.rev2Date === d.date
+              ).length;
+
+              return `
+                <button onclick="selectDay('${d.date}')" class="p-2.5 rounded-xl border text-left transition flex flex-col justify-between ${
+                  isSelected
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-md'
+                    : isExam
+                      ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200'
+                      : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+                }">
+                  <div class="flex items-center justify-between w-full">
+                    <span class="text-xs font-extrabold">${d.label}</span>
+                    <span class="text-[10px] opacity-80">${d.day}</span>
+                  </div>
+                  <span class="text-[10px] mt-1 font-medium truncate ${isSelected ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-400'}">
+                    ${d.milestone}
+                  </span>
+                  <span class="mt-1.5 inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-md ${
+                    isSelected ? 'bg-white/20 text-white' : 'bg-slate-200/70 dark:bg-slate-700 text-slate-700 dark:text-slate-200'
+                  }">
+                    ${dayTasksCount} tasks
+                  </span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      const selMeta = PLANNER_DATES.find(d => d.date === appState.selectedDay) || PLANNER_DATES[0];
+      const studyToday = filtered.filter(c => c.state.studyDate === appState.selectedDay);
+      const rev1Today = filtered.filter(c => c.state.rev1Date === appState.selectedDay);
+      const rev2Today = filtered.filter(c => c.state.rev2Date === appState.selectedDay);
+
+      const dayDetail = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-900 dark:bg-indigo-950 text-white p-4 rounded-2xl">
+            <div>
+              <h3 class="text-lg font-extrabold">${selMeta.label} 2026 (${selMeta.day}) — ${selMeta.milestone}</h3>
+              <p class="text-xs text-slate-300">Complete your scheduled 1st Study blocks and Spaced Re-Revision targets below.</p>
+            </div>
+            <div class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white/10">
+              Total Tasks Today: ${studyToday.length + rev1Today.length + rev2Today.length}
+            </div>
+          </div>
+
+          <!-- New Study Targets -->
+          <div class="space-y-3">
+            <h4 class="text-sm font-extrabold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide">
+              📖 Primary Study Chapters Scheduled (${studyToday.length})
+            </h4>
+            ${studyToday.length ? studyToday.map((c, i) => renderChapterCard(c, i + 1)).join("") : `
+              <p class="text-xs text-slate-500 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                No new 1st-study chapters scheduled on ${selMeta.label} (Focus on Re-Revision or Exam!).
+              </p>
+            `}
+          </div>
+
+          <!-- Re-Revision 1 Targets -->
+          <div class="space-y-3">
+            <h4 class="text-sm font-extrabold text-amber-600 dark:text-amber-400 uppercase tracking-wide">
+              🔁 Re-Revision Round 1 Due Today (${rev1Today.length})
+            </h4>
+            ${rev1Today.length ? rev1Today.map((c, i) => renderChapterCard(c, i + 1)).join("") : `
+              <p class="text-xs text-slate-500 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                No Re-Revision 1 chapters due on ${selMeta.label}.
+              </p>
+            `}
+          </div>
+
+          <!-- Re-Revision 2 Targets -->
+          <div class="space-y-3">
+            <h4 class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide">
+              🏆 Final Re-Revision Round 2 Due Today (${rev2Today.length})
+            </h4>
+            ${rev2Today.length ? rev2Today.map((c, i) => renderChapterCard(c, i + 1)).join("") : `
+              <p class="text-xs text-slate-500 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                No Re-Revision 2 chapters due on ${selMeta.label}.
+              </p>
+            `}
+          </div>
+        </div>
+      `;
+
+      return dateStrip + dayDetail;
+    }
+
+    // VIEW 3: DEDICATED SPACED RE-REVISION SECTION (WITH EXPLICIT DATES & NOTES)
+    function renderRevisionHub(filtered) {
+      const rev1Done = filtered.filter(c => c.state.rev1).length;
+      const rev2Done = filtered.filter(c => c.state.rev2).length;
+
+      return `
+        <section class="space-y-4">
+          <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white p-5 rounded-2xl shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded-full">
+                Active Recall & Retention Matrix
+              </span>
+              <h2 class="text-xl font-extrabold mt-1">🔁 Dedicated Re-Revision Tracker (14 Dec – 31 Dec 2026)</h2>
+              <p class="text-xs text-amber-50 mt-0.5">
+                Every chapter you study is locked into 2 dated revision cycles: Pre-Part-Test Revision (Rev-1) & Pre-Full-Test Grand Revision (Rev-2).
+              </p>
+            </div>
+            <div class="flex gap-3 shrink-0">
+              <div class="bg-white/15 backdrop-blur-sm px-3.5 py-2 rounded-xl text-center">
+                <div class="text-lg font-extrabold">${rev1Done}/${filtered.length}</div>
+                <div class="text-[10px] uppercase font-bold">Re-Rev 1 Done</div>
+              </div>
+              <div class="bg-white/15 backdrop-blur-sm px-3.5 py-2 rounded-xl text-center">
+                <div class="text-lg font-extrabold">${rev2Done}/${filtered.length}</div>
+                <div class="text-[10px] uppercase font-bold">Re-Rev 2 Done</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+            <div class="overflow-x-auto custom-scrollbar">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 dark:bg-slate-800/90 text-[11px] font-extrabold uppercase text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                    <th class="py-3 px-4">Track & Subject</th>
+                    <th class="py-3 px-4">Chapter / Grouped Unit</th>
+                    <th class="py-3 px-4">1st Study Date</th>
+                    <th class="py-3 px-4">🔁 Re-Revision 1 Date</th>
+                    <th class="py-3 px-4">🏆 Re-Revision 2 Date</th>
+                    <th class="py-3 px-4">Retention & Quick Formula Note</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                  ${filtered.map(ch => {
+                    const sMeta = SUBJECT_META[ch.subject];
+                    const st = ch.state;
+                    return `
+                      <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                        <td class="py-3 px-4 whitespace-nowrap">
+                          <div class="flex flex-col gap-1">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border w-fit ${sMeta.badge}">
+                              ${sMeta.short} • ${ch.track === 'MAIN' ? 'JEE Main' : 'JEE Adv'}
+                            </span>
+                            ${ch.importance === 'HIGH' ? `<span class="text-[10px] font-bold text-rose-600 dark:text-rose-400">🔥 ${ch.testTag}</span>` : ''}
+                          </div>
+                        </td>
+                        <td class="py-3 px-4 min-w-[220px]">
+                          <div class="font-bold text-slate-900 dark:text-white">${ch.title}</div>
+                          <div class="text-[11px] text-slate-500 dark:text-slate-400">${ch.handbookChapters}</div>
+                        </td>
+                        <td class="py-3 px-4 whitespace-nowrap">
+                          <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" ${st.studied ? 'checked' : ''} onchange="toggleCheck('${ch.id}', 'studied')" class="w-4 h-4 rounded accent-indigo-600" />
+                            <select onchange="updateDate('${ch.id}', 'studyDate', this.value)" class="text-[11px] font-semibold px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                              ${renderDateOptions(st.studyDate)}
+                            </select>
+                          </label>
+                        </td>
+                        <td class="py-3 px-4 whitespace-nowrap">
+                          <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" ${st.rev1 ? 'checked' : ''} onchange="toggleCheck('${ch.id}', 'rev1')" class="w-4 h-4 rounded accent-amber-500" />
+                            <select onchange="updateDate('${ch.id}', 'rev1Date', this.value)" class="text-[11px] font-semibold px-2 py-1 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/40">
+                              ${renderDateOptions(st.rev1Date)}
+                            </select>
+                          </label>
+                        </td>
+                        <td class="py-3 px-4 whitespace-nowrap">
+                          <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" ${st.rev2 ? 'checked' : ''} onchange="toggleCheck('${ch.id}', 'rev2')" class="w-4 h-4 rounded accent-emerald-600" />
+                            <select onchange="updateDate('${ch.id}', 'rev2Date', this.value)" class="text-[11px] font-semibold px-2 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/40">
+                              ${renderDateOptions(st.rev2Date)}
+                            </select>
+                          </label>
+                        </td>
+                        <td class="py-3 px-4 min-w-[210px]">
+                          <div class="flex items-center gap-2">
+                            <select onchange="updateConfidence('${ch.id}', this.value)" class="text-[11px] font-bold px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                              <option value="Low" ${st.confidence === 'Low' ? 'selected' : ''}>🔴 Weak</option>
+                              <option value="Med" ${st.confidence === 'Med' ? 'selected' : ''}>🟡 Good</option>
+                              <option value="High" ${st.confidence === 'High' ? 'selected' : ''}>🟢 Solid</option>
+                            </select>
+                            <input
+                              type="text"
+                              value="${(st.userNote || '').replace(/"/g, '&quot;')}"
+                              onchange="updateNote('${ch.id}', this.value)"
+                              placeholder="Weak topic / PYQ note..."
+                              class="w-full text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderApp() {
+      renderStats();
+      const merged = getMergedChapters();
+      const filtered = filterChapters(merged);
+      const workspace = document.getElementById("workspaceContainer");
+
+      if (appState.view === "syllabus") {
+        workspace.innerHTML = renderSyllabusView(filtered);
+      } else if (appState.view === "daily") {
+        workspace.innerHTML = renderDailyView(filtered);
+      } else {
+        workspace.innerHTML = renderRevisionHub(filtered);
+      }
+
+      // Sync active button styles
+      document.querySelectorAll(".view-tab").forEach(btn => {
+        const active = btn.dataset.view === appState.view;
+        btn.className = active
+          ? "view-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition"
+          : "view-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition";
+      });
+
+      document.querySelectorAll(".subj-btn").forEach(btn => {
+        const active = btn.dataset.subj === appState.subjectFilter;
+        if (active) {
+          btn.classList.add("ring-2", "ring-indigo-500", "ring-offset-1", "dark:ring-offset-slate-900");
+        } else {
+          btn.classList.remove("ring-2", "ring-indigo-500", "ring-offset-1", "dark:ring-offset-slate-900");
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE HANDLERS
+    // =========================================================================
+    window.toggleCheck = function(id, field) {
+      appState.progress[id][field] = !appState.progress[id][field];
+      saveState();
+      renderApp();
+      showToast("Progress saved!");
+    };
+
+    window.updateDate = function(id, field, val) {
+      appState.progress[id][field] = val;
+      saveState();
+      renderApp();
+      showToast(`Updated date to ${formatShortDate(val)}`);
+    };
+
+    window.updateConfidence = function(id, val) {
+      appState.progress[id].confidence = val;
+      saveState();
+      showToast(`Retention level set to ${val}`);
+    };
+
+    window.updateNote = function(id, val) {
+      appState.progress[id].userNote = val;
+      saveState();
+      showToast("Revision note saved!");
+    };
+
+    window.setSubjectFilter = function(subj) {
+      appState.subjectFilter = subj;
+      saveState();
+      renderApp();
+    };
+
+    window.selectDay = function(dateStr) {
+      appState.selectedDay = dateStr;
+      saveState();
+      renderApp();
+    };
+
+    // Event Listeners
+    document.querySelectorAll(".view-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        appState.view = btn.dataset.view;
+        saveState();
+        renderApp();
+      });
+    });
+
+    document.querySelectorAll(".subj-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        appState.subjectFilter = btn.dataset.subj;
+        saveState();
+        renderApp();
+      });
+    });
+
+    document.getElementById("priorityFilter").addEventListener("change", e => {
+      appState.priorityFilter = e.target.value;
+      renderApp();
+    });
+
+    document.getElementById("statusFilter").addEventListener("change", e => {
+      appState.statusFilter = e.target.value;
+      renderApp();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      appState.searchQuery = e.target.value;
+      renderApp();
+    });
+
+    function toggleDarkMode() {
+      appState.darkMode = !appState.darkMode;
+      document.documentElement.classList.toggle("dark", appState.darkMode);
+      saveState();
+    }
+    document.getElementById("themeToggle").addEventListener("click", toggleDarkMode);
+    document.getElementById("themeToggleMobile").addEventListener("click", toggleDarkMode);
+
+    // Export CSV
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const rows = [
+        ["Track", "PDF Sequence", "Subject", "Unit Title", "Handbook Chapters", "Importance", "1st Study Date", "Studied", "Re-Rev 1 Date", "Rev 1 Done", "Re-Rev 2 Date", "Rev 2 Done", "Confidence", "Notes"]
+      ];
+      getMergedChapters().forEach(c => {
+        const s = c.state;
+        rows.push([
+          c.track, c.pdfBlock, SUBJECT_META[c.subject].name, c.title, c.handbookChapters,
+          c.testTag, s.studyDate, s.studied ? "Yes" : "No",
+          s.rev1Date, s.rev1 ? "Yes" : "No",
+          s.rev2Date, s.rev2 ? "Yes" : "No",
+          s.confidence, s.userNote || ""
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`));
+      });
+      const blob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "JEE_2027_Planner_14Dec_31Dec.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Planner exported to CSV!");
+    });
+
+    // Reset with Custom Modal
+    const modal = document.getElementById("customModal");
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("modalTitle").textContent = "Reset All Planner Progress?";
+      document.getElementById("modalMessage").textContent = "This will clear all checked boxes, custom dates, and revision notes back to the default 14 Dec – 31 Dec schedule.";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    });
+    document.getElementById("modalCancel").addEventListener("click", () => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+    document.getElementById("modalConfirm").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      appState.progress = {};
+      loadState();
+      renderApp();
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      showToast("Planner reset to default schedule.");
+    });
+
+    // Initialize App
+    loadState();
+    renderApp();
+  </script>
+<script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
